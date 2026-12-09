@@ -662,135 +662,399 @@ function switchPortalTab(tabKey) {
 
 // --- Interactive Quizzes Bank & Engine ---
 const SUBJECT_QUIZZES_DATA = {
+  'لغتي': {
+    id: 'lughati_g6',
+    title: 'كويز الصف السادس الابتدائي: منهج لغتي الجميلة (10 أسئلة شاملة) 🇸🇦',
+    questions: [
+      {
+        q: '1. أدخل الفعل الناسخ (صار) على الجملة الاسمية (الماءُ ثلجٌ)، واختر الضبط الإعرابي الصحيح:',
+        options: [
+          'صارَ الماءُ ثلجاً',
+          'صارَ الماءَ ثلجٌ',
+          'صارَ الماءُ ثلجٌ',
+          'صارَ الماءِ ثلجٍ'
+        ],
+        answer: 0,
+        explanation: 'الأفعال الناسخة (كان وأخواتها ومنها صار) ترفع المبتدأ ويسمى اسمها، وتنصب الخبر ويسمى خبرها.'
+      },
+      {
+        q: '2. في جملة (لعلَّ النصرَ قريبٌ)، ما الإعراب الصحيح لكلمة (النصرَ)؟',
+        options: [
+          'مبتدأ مرفوع وعلامة رفعه الضمة',
+          'اسم لعلَّ منصوب وعلامة نصبه الفتحة',
+          'خبر لعلَّ مرفوع وعلامة رفعه الضمة',
+          'فاعل مرفوع وعلامة رفعه الضمة'
+        ],
+        answer: 1,
+        explanation: '(لعلَّ) من الحروف الناسخة (إنَّ وأخواتها)، وهي تنصب المبتدأ ويسمى اسمها، وترفع الخبر.'
+      },
+      {
+        q: '3. متى تُحذف همزة كلمة (ابن) كتابةً في الرسم الإملائي الصحيح؟',
+        options: [
+          'إذا جاءت في أول السطر',
+          'إذا جاءت بين اسمين غير علمين',
+          'إذا وقعت بين اسمين علمين ثانيهما أبٌ للأول ولم تقع أول السطر (مثل: عمر بن الخطاب)',
+          'إذا جاءت بصيغة المثنى مثل (ابنان)'
+        ],
+        answer: 2,
+        explanation: 'تُحذف همزة (ابن) إذا وقعت مفردة بين علمين ثانيهما والد الأول، مثل: خالد بن الوليد.'
+      },
+      {
+        q: '4. (الطلابُ يكتبونَ الواجبَ بإتقان). ما علامة رفع الفعل المضارع (يكتبونَ)؟',
+        options: [
+          'الواو لأنه جمع مذكر سالم',
+          'الضمة الظاهرة على آخره',
+          'الضمة المقدرة للثقل',
+          'ثبوت النون لأنه من الأفعال الخمسة'
+        ],
+        answer: 3,
+        explanation: 'الأفعال الخمسة (كل مضارع اتصلت به واو الجماعة أو ألف الاثنين أو ياء المخاطبة) تُرفع بثبوت النون.'
+      },
+      {
+        q: '5. اختر الجملة التي ضُبط فيها الفعل المضارع بعد أداة الجزم ضبطاً صحيحاً:',
+        options: [
+          'لم يقصِّرْ الطالبُ في صلاتِهِ',
+          'لم يقصِّرُ الطالبُ في صلاتِهِ',
+          'لم يقصِّرَ الطالبُ في صلاتِهِ',
+          'لم يقصرونَ الطلابُ في واجبهم'
+        ],
+        answer: 0,
+        explanation: '(لم) أداة جزم تجزم الفعل المضارع الصحيح الآخر بالسكون (لم يقصِّرْ)، وتحذف النون من الأفعال الخمسة.'
+      },
+      {
+        q: '6. صُغ اسم الفاعل واسم المفعول على الترتيب من الفعل الثلاثي (كَتَبَ):',
+        options: [
+          'مَكْتوب – كاتِب',
+          'كاتِب – مَكْتوب',
+          'مَكْتَب – كِتَابة',
+          'كَتَّاب – مَكْتُوب'
+        ],
+        answer: 1,
+        explanation: 'اسم الفاعل من الثلاثي يُصاغ على وزن (فاعِل: كاتِب)، واسم المفعول على وزن (مَفْعول: مَكْتوب).'
+      },
+      {
+        q: '7. أي الكلمات الآتية يُعدُّ (اسم آلة) مشتقاً على وزن (مِفْعَال)؟',
+        options: [
+          'مَسْجِد',
+          'مَكْتَبَة',
+          'مِفْتَاح',
+          'مَعْرِض'
+        ],
+        answer: 2,
+        explanation: 'كلمة (مِفْتَاح) اسم آلة مشتق من الفعل (فَتَحَ) على وزن (مِفْعَال).'
+      },
+      {
+        q: '8. حدد نوع الأسلوب اللغوي في الجملة: (حضرَ المديرُ نفسُهُ تكريمَ المتفوقين):',
+        options: [
+          'أسلوب مدح',
+          'أسلوب نداء',
+          'أسلوب تحذير',
+          'أسلوب توكيد معنوي بكلمة (نفس)'
+        ],
+        answer: 3,
+        explanation: 'التوكيد المعنوي في منهج لغتي للصف السادس يكون بألفاظ منها (نفس، عين) مضافة إلى ضمير يعود على المؤكَّد.'
+      },
+      {
+        q: '9. لماذا كُتبت الألف اللينة قائمة (ا) في نهاية الفعل الثلاثي (دعا)؟',
+        options: [
+          'لأن أصلها واو في المضارع (يدعو)',
+          'لأن أصلها ياء في المضارع (يدعي)',
+          'لأنه فعل غير ثلاثي',
+          'لأنها مسبوقة بحرف ياء'
+        ],
+        answer: 0,
+        explanation: 'في الأفعال الثلاثية، إذا انقلبت الألف اللينة واواً في المضارع (دعا ← يدعو) تُكتب قائمة (ا).'
+      },
+      {
+        q: '10. كيف يُكتب الاسم المقصور (فتى) والاسم الممدود (سماء) عند تنوينهما بالفتح؟',
+        options: [
+          'فتاً – سماءاً',
+          'فتىً – سماءً',
+          'فتيٍ – سماءٌ',
+          'فتاً – سماءً'
+        ],
+        answer: 1,
+        explanation: 'الاسم المقصور يُرسم تنوينه على الحرف الذي يسبق الألف (فتىً)، والاسم الممدود يوضع تنوين الفتح فوق الهمزة دون ألف زائدة (سماءً).'
+      }
+    ]
+  },
   'النحو': {
+    id: 'nahw',
     title: 'اختبار النحو: إعراب الجملة الفعلية والاسمية وعلامات الإعراب 📐',
     questions: [
       {
         q: '1. ما هي علامة رفع جمع المذكر السالم؟',
         options: ['الواو (مثل: المعلمون)', 'الألف (مثل: المعلمان)', 'الضمة المقدرة'],
-        answer: 0
+        answer: 0,
+        explanation: 'يُرفع جمع المذكر السالم بالواو نيابةً عن الضمة.'
       },
       {
         q: '2. حدد الفاعل في الجملة: (كتبَ الطالبُ المتفوقُ الدرسَ بعناية):',
-        options: ['الطالبُ (فاعل مرفوع وعلامة رفعه الضمة)', 'الدرسَ', 'المتفوقُ'],
-        answer: 0
+        options: ['الدرسَ', 'الطالبُ (فاعل مرفوع وعلامة رفعه الضمة)', 'المتفوقُ'],
+        answer: 1,
+        explanation: 'الفاعل هو من قام بالفعل (الطالبُ)، أما (المتفوقُ) فنعت، و(الدرسَ) مفعول به.'
       },
       {
         q: '3. (كان وأخواتها) أفعال ناسخة تدخل على الجملة الاسمية فـ:',
-        options: ['ترفع المبتدأ وتنصب الخبر', 'تنصب المبتدأ وترفع الخبر', 'تجر المبتدأ والخبر'],
-        answer: 0
+        options: ['تنصب المبتدأ وترفع الخبر', 'تجر المبتدأ والخبر', 'ترفع المبتدأ وتنصب الخبر'],
+        answer: 2,
+        explanation: 'كان وأخواتها ترفع المبتدأ اسماً لها وتنصب الخبر خبراً لها.'
       }
     ]
   },
   'الإملاء': {
+    id: 'imlaa',
     title: 'اختبار الإملاء والتأسيس: همزات الوصل والقطع ورسم الهمزات 🌱',
     questions: [
       {
         q: '1. الهمزة في كلمة (انتصار) هي همزة:',
         options: ['همزة وصل (تسقط نطقاً عند الوصل)', 'همزة قطع', 'همزة متطرفة'],
-        answer: 0
+        answer: 0,
+        explanation: 'مصدر الفعل الخماسي (انتصر ← انتصار) همزته همزة وصل.'
       },
       {
         q: '2. تُكتب الهمزة المتوسطة على نبرة (ـئـ) إذا كانت:',
-        options: ['مكسورة أو ما قبلها مكسور (أقوى الحركات)', 'مفتوحة وما قبلها مفتوح', 'مضمومة وما قبلها ساكن'],
-        answer: 0
+        options: ['مفتوحة وما قبلها مفتوح', 'مكسورة أو ما قبلها مكسور (أقوى الحركات)', 'مضمومة وما قبلها ساكن'],
+        answer: 1,
+        explanation: 'الكسرة أقوى الحركات في اللغة العربية ويناسبها النبرة.'
       },
       {
         q: '3. التاء المربوطة (ـة) عند الوقف تنطق:',
-        options: ['هاءً ساكنة (مثل: مدرسةْ)', 'تاءً صريحة', 'ألفاً ممدودة'],
-        answer: 0
+        options: ['تاءً صريحة', 'ألفاً ممدودة', 'هاءً ساكنة (مثل: مدرسةْ)'],
+        answer: 2,
+        explanation: 'التاء المربوطة تُنطق تاءً عند الوصل وهاءً عند الوقف.'
       }
     ]
   },
   'اللغة العربية': {
+    id: 'arabic_curr',
     title: 'اختبار شامل في منهج اللغة العربية وفهم المقروء 🇪🇬',
     questions: [
       {
         q: '1. مرادف كلمة (شغف) في سياق: "يتعلم الطالب بشغف":',
         options: ['حب واهتمام شديد', 'ملل وضجر', 'تردد وبطء'],
-        answer: 0
+        answer: 0,
+        explanation: 'الشغف هو شدة الحب والولع والاهتمام بالشيء.'
       },
       {
         q: '2. مفرد كلمة (مفاتيح):',
-        options: ['مفتاح', 'فاتح', 'مفتوح'],
-        answer: 0
+        options: ['فاتح', 'مفتاح', 'مفتوح'],
+        answer: 1,
+        explanation: 'جمع التكسير (مفاتيح) مفرده (مفتاح).'
       },
       {
         q: '3. نوع الأسلوب في جملة: (يا طالبَ العلمِ، اجتهد في دروسك):',
-        options: ['أسلوب نداء يليه أسلوب أمر للحث والتشجيع', 'أسلوب نهي', 'أسلوب استفهام تعجبي'],
-        answer: 0
+        options: ['أسلوب نهي', 'أسلوب استفهام تعجبي', 'أسلوب نداء يليه أسلوب أمر للحث والتشجيع'],
+        answer: 2,
+        explanation: '(يا طالب العلم) نداء، و(اجتهد) فعل أمر يفيد الحث والنصح.'
       }
     ]
   },
   'الخط': {
+    id: 'khat',
     title: 'تحدي تحسين الخط العربي وتناسق الحروف ✍️',
     questions: [
       {
         q: '1. في خط الرقعة، تتميز الحروف بأنها:',
         options: ['مطموسة في بعض الحروف مثل (م، ع، غ) وصغيرة وسريعة الكتابة', 'دائرية ومفتوحة دائماً', 'تكتب بحبر جاف فقط'],
-        answer: 0
+        answer: 0,
+        explanation: 'من أبرز سمات خط الرقعة طمس رؤوس بعض الحروف مثل الميم والعين والواو لسرعة الكتابة.'
       },
       {
         q: '2. الحروف التي تستقر على السطر في خط النسخ هي:',
-        options: ['حروف كلمة (فستكلو) كالألف والباء والدال', 'الراء والواو فقط', 'النون والياء فقط'],
-        answer: 0
+        options: ['الراء والواو فقط', 'حروف مثل الألف والباء والدال والكاف', 'النون والياء فقط'],
+        answer: 1,
+        explanation: 'تستقر الألف والباء والدال والكاف على السطر بينما ينزل جزء من الراء والواو والنون.'
       }
     ]
   }
 };
 
-function startSubjectQuiz(subjectKey) {
-  const modal = document.getElementById('interactiveQuizModal');
-  const titleEl = document.getElementById('quizModalSubjectTitle');
+let activeQuizSubjectKey = 'النحو';
+let activeQuizData = SUBJECT_QUIZZES_DATA['النحو'];
+
+function resolveQuizDataByKey(subjectKey) {
+  const key = subjectKey || '';
+  if (key.includes('لغتي') || key.includes('السادس') || key.includes('سعودي')) {
+    return SUBJECT_QUIZZES_DATA['لغتي'];
+  }
+  if (key.includes('إملاء') || key.includes('تأسيس')) {
+    return SUBJECT_QUIZZES_DATA['الإملاء'];
+  }
+  if (key.includes('خط')) {
+    return SUBJECT_QUIZZES_DATA['الخط'];
+  }
+  if (key.includes('عربية') || key.includes('مدرسي') || key.includes('مقرر')) {
+    return SUBJECT_QUIZZES_DATA['اللغة العربية'];
+  }
+  return SUBJECT_QUIZZES_DATA['النحو'];
+}
+
+function renderActiveQuizQuestions() {
   const container = document.getElementById('quizQuestionsContainer');
   const resultBox = document.getElementById('quizResultBox');
   const submitBtn = document.getElementById('btnSubmitQuiz');
+  const retakeBtn = document.getElementById('btnRetakeQuiz');
+  const metaEl = document.getElementById('quizModalMetaBadge');
 
-  if (!modal || !container) return;
+  if (!container || !activeQuizData) return;
 
   if (resultBox) resultBox.classList.add('hidden');
   if (submitBtn) submitBtn.classList.remove('hidden');
+  if (retakeBtn) retakeBtn.classList.add('hidden');
+  if (metaEl) metaEl.textContent = `${activeQuizData.questions.length} أسئلة تفاعلية • تصحيح فوري`;
 
-  let chosenData = SUBJECT_QUIZZES_DATA['النحو'];
-  if (subjectKey.includes('إملاء') || subjectKey.includes('تأسيس')) {
-    chosenData = SUBJECT_QUIZZES_DATA['الإملاء'];
-  } else if (subjectKey.includes('خط')) {
-    chosenData = SUBJECT_QUIZZES_DATA['الخط'];
-  } else if (subjectKey.includes('عربية') || subjectKey.includes('مدرسي') || subjectKey.includes('مقرر')) {
-    chosenData = SUBJECT_QUIZZES_DATA['اللغة العربية'];
-  }
-
-  if (titleEl) titleEl.textContent = chosenData.title;
-
-  container.innerHTML = chosenData.questions.map((item, idx) => {
+  container.innerHTML = activeQuizData.questions.map((item, idx) => {
     return `
-      <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2.5">
+      <div id="quiz_card_${idx}" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2.5 transition">
         <p class="font-bold text-slate-900 text-xs sm:text-sm leading-snug">${item.q}</p>
         <div class="space-y-1.5">
           ${item.options.map((opt, optIdx) => `
-            <label class="flex items-center gap-2 p-2 rounded-xl bg-white border border-slate-200 hover:border-purple-400 hover:bg-purple-50/50 cursor-pointer transition text-xs">
-              <input type="radio" name="quiz_q_${idx}" value="${optIdx}" ${optIdx === 0 ? 'checked' : ''} class="text-purple-600 focus:ring-purple-500">
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-purple-400 hover:bg-purple-50/50 cursor-pointer transition text-xs">
+              <input type="radio" name="quiz_q_${idx}" value="${optIdx}" class="text-purple-600 focus:ring-purple-500">
               <span class="text-slate-800 font-medium">${opt}</span>
             </label>
           `).join('')}
         </div>
+        <div id="quiz_feedback_${idx}" class="hidden text-[11px] font-bold p-2.5 rounded-xl leading-relaxed"></div>
       </div>
     `;
   }).join('');
+  container.scrollTop = 0;
+}
 
+function startSubjectQuiz(subjectKey) {
+  const modal = document.getElementById('interactiveQuizModal');
+  const titleEl = document.getElementById('quizModalSubjectTitle');
+
+  if (!modal) return;
+
+  activeQuizSubjectKey = subjectKey || 'النحو';
+  activeQuizData = resolveQuizDataByKey(activeQuizSubjectKey);
+
+  if (titleEl) titleEl.textContent = activeQuizData.title;
+  renderActiveQuizQuestions();
   modal.classList.remove('hidden');
+}
+
+function retakeActiveQuiz() {
+  renderActiveQuizQuestions();
+}
+
+function updateSavedQuizBadges() {
+  try {
+    const scores = JSON.parse(localStorage.getItem('araby_quiz_scores') || '{}');
+    const lughatiScore = scores['lughati_g6'];
+    if (lughatiScore) {
+      const badge1 = document.getElementById('lughatiQuizScoreBadge');
+      const badge2 = document.getElementById('quizzesTabLughatiBadge');
+      const text = `آخر درجة: ${lughatiScore.score} / ${lughatiScore.total} ⭐`;
+      if (badge1) badge1.textContent = text;
+      if (badge2) badge2.textContent = text;
+    }
+  } catch (e) {}
 }
 
 function submitSubjectQuiz(e) {
   e.preventDefault();
-  const resultBox = document.getElementById('quizResultBox');
-  const submitBtn = document.getElementById('btnSubmitQuiz');
+  if (!activeQuizData || !Array.isArray(activeQuizData.questions)) return;
 
-  if (resultBox) resultBox.classList.remove('hidden');
+  const questions = activeQuizData.questions;
+  const unansweredIndices = [];
+  const selectedAnswers = [];
+
+  questions.forEach((_, idx) => {
+    const checked = document.querySelector(`input[name="quiz_q_${idx}"]:checked`);
+    const card = document.getElementById(`quiz_card_${idx}`);
+    if (!checked) {
+      unansweredIndices.push(idx);
+      if (card) card.classList.add('border-amber-400', 'bg-amber-50/40');
+    } else {
+      if (card) card.classList.remove('border-amber-400', 'bg-amber-50/40');
+      selectedAnswers[idx] = parseInt(checked.value, 10);
+    }
+  });
+
+  if (unansweredIndices.length > 0) {
+    const firstCard = document.getElementById(`quiz_card_${unansweredIndices[0]}`);
+    if (firstCard) firstCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const msg = `يرجى الإجابة عن جميع الأسئلة أولاً (متبقي ${unansweredIndices.length} من ${questions.length}) 💡`;
+    if (typeof showCustomToast === 'function') {
+      showCustomToast(msg, 'warning');
+    } else if (typeof showMiniToast === 'function') {
+      showMiniToast(msg);
+    } else {
+      alert(msg);
+    }
+    return;
+  }
+
+  let correctCount = 0;
+  questions.forEach((item, idx) => {
+    const userAns = selectedAnswers[idx];
+    const isCorrect = userAns === item.answer;
+    if (isCorrect) correctCount++;
+
+    const card = document.getElementById(`quiz_card_${idx}`);
+    const fb = document.getElementById(`quiz_feedback_${idx}`);
+    if (card) {
+      card.classList.remove('bg-slate-50', 'border-slate-200');
+      card.classList.add(isCorrect ? 'bg-emerald-50/60' : 'bg-rose-50/60');
+      card.classList.add(isCorrect ? 'border-emerald-300' : 'border-rose-300');
+    }
+    if (fb) {
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        fb.className = 'text-[11px] font-bold p-2.5 rounded-xl leading-relaxed bg-emerald-100/80 text-emerald-900 border border-emerald-200';
+        fb.innerHTML = `✅ إجابة صحيحة وممتازة! ${item.explanation ? `<span class="block font-medium text-emerald-800 mt-0.5">${item.explanation}</span>` : ''}`;
+      } else {
+        fb.className = 'text-[11px] font-bold p-2.5 rounded-xl leading-relaxed bg-rose-100/80 text-rose-900 border border-rose-200';
+        fb.innerHTML = `❌ الإجابة الصحيحة هي: <span class="underline">${item.options[item.answer]}</span>${item.explanation ? `<span class="block font-medium text-rose-800 mt-0.5">💡 التوضيح: ${item.explanation}</span>` : ''}`;
+      }
+    }
+  });
+
+  const total = questions.length;
+  const percent = Math.round((correctCount / total) * 100);
+  let gradeLabel = 'ممتاز جداً 🌟';
+  if (percent < 50) gradeLabel = 'تحتاج إلى مراجعة بسيطة 💪';
+  else if (percent < 75) gradeLabel = 'جيد، واصل التدريب 👍';
+  else if (percent < 90) gradeLabel = 'جيد جداً 👏';
+
+  const resultBox = document.getElementById('quizResultBox');
+  const scoreText = document.getElementById('quizScoreText');
+  const teacherFeedback = document.getElementById('quizTeacherFeedback');
+  const submitBtn = document.getElementById('btnSubmitQuiz');
+  const retakeBtn = document.getElementById('btnRetakeQuiz');
+
+  if (scoreText) scoreText.textContent = `${correctCount} من ${total} (${percent}% - ${gradeLabel})`;
+  if (teacherFeedback) {
+    teacherFeedback.textContent = percent >= 80
+      ? `"ما شاء الله يا بطل! حصلت على ${correctCount} من ${total} في ${activeQuizData.title}. إجابات رائعة وتدل على فهم عميق مع مس فرح القاضي."`
+      : `"محاولة طيبة يا بطل! حصلت على ${correctCount} من ${total}. راجع التوضيحات الحمراء أعلاه ثم أعد الاختبار لتحصل على الدرجة النهائية!"`;
+  }
+
+  try {
+    const scores = JSON.parse(localStorage.getItem('araby_quiz_scores') || '{}');
+    scores[activeQuizData.id || activeQuizSubjectKey] = {
+      score: correctCount,
+      total: total,
+      percent: percent,
+      date: new Date().toLocaleDateString('ar-EG')
+    };
+    localStorage.setItem('araby_quiz_scores', JSON.stringify(scores));
+    updateSavedQuizBadges();
+  } catch (err) {}
+
+  if (resultBox) {
+    resultBox.classList.remove('hidden');
+    resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
   if (submitBtn) submitBtn.classList.add('hidden');
+  if (retakeBtn) retakeBtn.classList.remove('hidden');
 
   if (typeof showMiniToast === 'function') {
-    showMiniToast('🎉 ممتاز! تم رصد الدرجة (10 / 10) وتحديث تقرير متابعة ولي الأمر.');
+    showMiniToast(`🎯 نتيجتك في الاختبار: ${correctCount} من ${total} (${percent}%)`);
   }
 }
 
@@ -2117,6 +2381,24 @@ const DEFAULT_VIDEOS = [
     url: 'https://www.youtube.com/watch?v=3JZ_D3ELwOQ',
     thumbnail: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&auto=format&fit=crop&q=80',
     description: 'تدريب تفاعلي على استخراج الجموع وإعرابها في القطع النحوية مع مس فرح القاضي.'
+  },
+
+  // 🇸🇦 مقرر منهج لغتي الجميلة - الصف السادس الابتدائي (المقدمة أولاً ثم الحلقات)
+  {
+    id: 'vid_lughati_intro',
+    title: 'المقدمة: خريطة منهج لغتي الجميلة للصف السادس الابتدائي وأسرار التفوق في نافس 🇸🇦',
+    category: '🇸🇦 منهج لغتي',
+    url: 'https://www.youtube.com/watch?v=fJ9rUzIMcZQ',
+    thumbnail: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&auto=format&fit=crop&q=80',
+    description: 'مقدمة تعريفية شاملة بمنهج لغتي الصف السادس الابتدائي: الظاهرة الإملائية والوظيفة النحوية والصنف والأسلوب اللغوي مع مس فرح القاضي.'
+  },
+  {
+    id: 'vid_lughati_1',
+    title: 'الحلقة الأولى: الوظيفة النحوية — الأفعال الناسخة (كان وأخواتها) والحروف الناسخة 🇸🇦',
+    category: '🇸🇦 منهج لغتي',
+    url: 'https://www.youtube.com/watch?v=9No-FiEInLA',
+    thumbnail: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&auto=format&fit=crop&q=80',
+    description: 'شرح تطبيقي مبسط للأفعال والحروف الناسخة وإعراب الأفعال الخمسة وفق معايير منصة مدرستي.'
   }
 ];
 
@@ -2200,7 +2482,8 @@ function getVideos() {
       '✍️ كورس تحسين الخط العربي',
       '📐 كورس النحو من الصفر إلى الاحتراف',
       '🌱 تأسيس القراءة والكتابة والإملاء',
-      '🇪🇬 منهج اللغة العربية'
+      '🇪🇬 منهج اللغة العربية',
+      '🇸🇦 منهج لغتي'
     ];
 
     courseCategories.forEach(cat => {
@@ -2281,17 +2564,29 @@ function filterAndSortCourseVideos(category, allVideos) {
       const vt = v.title || '';
       return vc.includes('الخط') || vt.includes('الخط') || vt.includes('خط') || vt.includes('رقعة') || vt.includes('نسخ');
     });
+  } else if (c.includes('لغتي') || c.includes('السعودي')) {
+    filtered = allVideos.filter(v => {
+      const vc = v.category || '';
+      const vt = v.title || '';
+      return vc.includes('لغتي') || vt.includes('لغتي') || vc.includes('السعودي');
+    });
   } else if (c.includes('النحو') || c.includes('إعراب') || c.includes('كان وأخواتها')) {
     filtered = allVideos.filter(v => {
       const vc = v.category || '';
       const vt = v.title || '';
-      return (vc.includes('النحو') || vt.includes('النحو') || vt.includes('إعراب') || vt.includes('كان وأخواتها')) && !vc.includes('الخط') && !vt.includes('الخط');
+      return (vc.includes('النحو') || vt.includes('النحو') || vt.includes('إعراب') || vt.includes('كان وأخواتها')) && !vc.includes('الخط') && !vt.includes('الخط') && !vc.includes('لغتي');
     });
   } else if (c.includes('تأسيس') || c.includes('الإملاء') || c.includes('القراءة')) {
     filtered = allVideos.filter(v => {
       const vc = v.category || '';
       const vt = v.title || '';
-      return (vc.includes('تأسيس') || vc.includes('الإملاء') || vc.includes('القراءة')) && !vc.includes('الخط') && !vt.includes('الخط');
+      return (vc.includes('تأسيس') || vc.includes('الإملاء') || vc.includes('القراءة')) && !vc.includes('الخط') && !vt.includes('الخط') && !vc.includes('لغتي');
+    });
+  } else if (c.includes('منهج') || c.includes('اللغة العربية')) {
+    filtered = allVideos.filter(v => {
+      const vc = v.category || '';
+      const vt = v.title || '';
+      return (vc.includes('منهج') || vc.includes('اللغة العربية') || vt.includes('الفاعل والمفعول')) && !vc.includes('لغتي') && !vt.includes('لغتي') && !vc.includes('الخط') && !vc.includes('النحو') && !vc.includes('تأسيس');
     });
   } else {
     filtered = allVideos.filter(v => (v.category || '') === c);
@@ -2969,7 +3264,8 @@ function filterLandingVideos(cat) {
     'الخط': 'btn-video-filter-calligraphy',
     'النحو': 'btn-video-filter-grammar',
     'تأسيس': 'btn-video-filter-foundation',
-    'منهج': 'btn-video-filter-curriculum'
+    'منهج': 'btn-video-filter-curriculum',
+    'لغتي': 'btn-video-filter-lughati'
   };
   const activeBtn = document.getElementById(idMap[cat] || 'btn-video-filter-all');
   if (activeBtn) {
@@ -2986,10 +3282,9 @@ function renderLandingVideos() {
   const completed = getCompletedEpisodes();
 
   // تصفية الفيديوهات حسب المقرر المختار إذا وجد وترتيبها ترتيباً تعليمياً صارماً (المقدمة أولاً ثم الحلقات 1، 2، 3)
-  const rawFiltered = activeLandingVideoFilter === 'all' 
-    ? allVideos 
-    : allVideos.filter(v => (v.category || '').includes(activeLandingVideoFilter) || (v.title || '').includes(activeLandingVideoFilter));
-  const videos = sortCourseVideos(rawFiltered);
+  const videos = activeLandingVideoFilter === 'all' 
+    ? sortCourseVideos(allVideos)
+    : filterAndSortCourseVideos(activeLandingVideoFilter, allVideos);
 
   // Update Progress Tracker
   const progressBarFill = document.getElementById('videoProgressBarFill');
@@ -3630,6 +3925,15 @@ function renderCoursePartitionLessons() {
     if (curriculumBadge) curriculumBadge.textContent = `${curriculumVideos.length} حصص 🇪🇬`;
     curriculumContainer.innerHTML = renderLessonCardsHtml(curriculumVideos, 'orange', 'curriculum');
   }
+
+  // 5. مقرر منهج لغتي الجميلة - المنهج السعودي (المقدمة أولاً ثم الحلقات مرتبة)
+  const lughatiContainer = document.getElementById('lughatiLessonsList');
+  const lughatiBadge = document.getElementById('lughatiLessonsCountBadge');
+  if (lughatiContainer) {
+    const lughatiVideos = filterAndSortCourseVideos('لغتي', allVideos);
+    if (lughatiBadge) lughatiBadge.textContent = `${lughatiVideos.length} حصص 🇸🇦`;
+    lughatiContainer.innerHTML = renderLessonCardsHtml(lughatiVideos, 'emerald', 'lughati');
+  }
 }
 
 function renderCalligraphyLessons() {
@@ -3649,6 +3953,8 @@ function openAddCourseLessonModal(courseKey) {
       categorySelect.value = '📐 كورس النحو من الصفر إلى الاحتراف';
     } else if (courseKey === 'foundation' || courseKey.includes('تأسيس')) {
       categorySelect.value = '🌱 تأسيس القراءة والكتابة والإملاء';
+    } else if (courseKey === 'lughati' || courseKey.includes('لغتي')) {
+      categorySelect.value = '🇸🇦 منهج لغتي';
     } else if (courseKey === 'curriculum' || courseKey.includes('منهج')) {
       categorySelect.value = '🇪🇬 منهج اللغة العربية';
     }
@@ -4850,4 +5156,5 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCoursePartitionLessons();
   renderAdminReviews();
   loadWatermarkSettingsIntoUI();
+  if (typeof updateSavedQuizBadges === 'function') updateSavedQuizBadges();
 });
