@@ -1221,6 +1221,9 @@
           <button type="button" onclick="filterLandingVideos('منهج')" id="btn-video-filter-curriculum" class="video-filter-pill px-4 py-2 rounded-2xl bg-white hover:bg-purple-50 text-slate-700 font-bold text-xs shrink-0 border border-slate-200 transition cursor-pointer">
             🇪🇬 منهج اللغة العربية
           </button>
+          <button type="button" onclick="filterLandingVideos('لغتي')" id="btn-video-filter-lughati" class="video-filter-pill px-4 py-2 rounded-2xl bg-white hover:bg-purple-50 text-slate-700 font-bold text-xs shrink-0 border border-slate-200 transition cursor-pointer">
+            🇸🇦 منهج لغتي
+          </button>
         </div>
 
         <div id="landingVideosContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -1418,7 +1421,7 @@
       <div id="portal-view-partitions" class="portal-view hidden space-y-4">
         
         <div class="flex items-center justify-between text-xs text-slate-500 font-bold px-1">
-          <span>المقررات الدراسية النشطة للطالب (3 مقررات ومسارات مفعلة ✅)</span>
+          <span>المقررات الدراسية النشطة للطالب (5 مقررات ومسارات مفعلة ✅)</span>
           <span class="text-logo-orange font-bold">حماية البث والعلامة المائية مفعلة 🛡️</span>
         </div>
 
@@ -1526,6 +1529,117 @@
                 <button type="button" onclick="openParentSubjectReport('مقرر منهج اللغة العربية')" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-[11px] transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
                   <i class="fa-solid fa-file-waveform"></i>
                   <span>تقرير متابعة ولي الأمر 📊</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COURSE 2 (SAUDI): Lughati Curriculum (منهج لغتي - الصف السادس الابتدائي) -->
+        <div id="portalLughatiSection" class="bg-white rounded-3xl border-2 border-emerald-200 shadow-xs overflow-hidden hover:border-emerald-300 transition">
+          <div class="p-5 bg-gradient-to-l from-emerald-50/80 via-white to-white border-b border-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-black text-xl shadow-xs shrink-0">
+                🇸🇦
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="font-black text-base text-slate-900">مقرر: منهج لغتي الجميلة (الصف السادس الابتدائي)</h4>
+                  <span class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[10px] font-black border border-emerald-200">
+                    المنهج السعودي • مفعّل ✅
+                  </span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">متابعة شاملة وفق معايير وزارة التعليم السعودية ومنصة مدرستي واختبارات نافس</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="text-right">
+                <span class="text-[10px] font-bold text-slate-400 block">نسبة الإنجاز بالمقرر:</span>
+                <span class="text-sm font-black text-emerald-600">85% مكتمل</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- حصص وفيديوهات مقرر منهج لغتي (فيديوهات منهج لغتي فقط) -->
+          <div class="p-4 sm:p-5 bg-gradient-to-b from-emerald-50/40 via-white to-white border-b border-emerald-100/80">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h5 class="font-black text-xs sm:text-sm text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-photo-film text-emerald-600"></i>
+                    <span>حصص وفيديوهات مقرر منهج لغتي 🇸🇦</span>
+                  </h5>
+                  <span id="lughatiLessonsCountBadge" class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    0 حصة
+                  </span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5">فيديوهات وشروحات منهج لغتي الجميلة والخالدة الخاصة بهذا المقرر بإشراف مس فرح القاضي</p>
+              </div>
+              <button type="button" onclick="openAddCourseLessonModal('lughati')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-xs transition hover:scale-105 cursor-pointer">
+                <i class="fa-solid fa-plus-circle text-[11px]"></i>
+                <span>إضافة حصة لمنهج لغتي 🇸🇦</span>
+              </button>
+            </div>
+            <!-- قائمة حصص منهج لغتي الديناميكية -->
+            <div id="lughatiLessonsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+          </div>
+
+          <!-- قسم الاختبارات والمتابعة الأكاديمية داخل منهج لغتي -->
+          <div class="p-4 sm:p-5 bg-gradient-to-r from-emerald-50/80 via-white to-teal-50/60 border-t border-emerald-100 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="text-xs font-black text-emerald-950 flex items-center gap-1.5">
+                <i class="fa-solid fa-list-check text-emerald-600"></i>
+                <span>قسم الاختبارات والمتابعة داخل منهج لغتي (الصف السادس الابتدائي):</span>
+              </span>
+              <span class="text-[11px] font-black text-emerald-700 bg-emerald-100/90 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                جاهز لاختبارات نافس والوزارة 🌟
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <!-- 1. قسم الاختبارات داخل منهج لغتي (كويز الصف السادس - 10 أسئلة) -->
+              <div class="bg-white p-3.5 rounded-2xl border-2 border-emerald-300 shadow-2xs flex flex-col justify-between gap-2">
+                <div>
+                  <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 mb-1">
+                    <span class="text-emerald-700 font-black">🎯 قسم الاختبارات • لغتي</span>
+                    <span id="lughatiQuizScoreBadge" class="text-emerald-700 font-black bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">10 أسئلة ⭐</span>
+                  </div>
+                  <p class="text-[11px] font-bold text-slate-800 leading-snug">كويز الصف السادس الابتدائي (منهج لغتي)</p>
+                  <p class="text-[10px] text-slate-500 mt-0.5">10 أسئلة شاملة: الأفعال والحروف الناسخة، الأفعال الخمسة، المشتقات، التوكيد والإملاء</p>
+                </div>
+                <button type="button" onclick="startSubjectQuiz('لغتي الصف السادس الابتدائي')" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-bullseye"></i>
+                  <span>بدء كويز سادس ابتدائي (10 أسئلة) 🎯</span>
+                </button>
+              </div>
+
+              <!-- 2. الواجبات والتطبيقات -->
+              <div class="bg-white p-3.5 rounded-2xl border border-blue-200/80 shadow-2xs flex flex-col justify-between gap-2">
+                <div>
+                  <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 mb-1">
+                    <span class="text-blue-700 font-black">📝 الواجبات والتطبيقات</span>
+                    <span class="text-blue-600 font-black">تم التصحيح ✅</span>
+                  </div>
+                  <p class="text-[11px] font-medium text-slate-700 leading-snug">حل تدريبات الوظيفة النحوية والظاهرة الإملائية (سادس ابتدائي)</p>
+                </div>
+                <button type="button" onclick="triggerUploadHomework('تطبيق مقرر لغتي - الصف السادس الابتدائي')" class="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-[11px] transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                  <span>تسليم واجب لغتي 📝</span>
+                </button>
+              </div>
+
+              <!-- 3. تقرير متابعة ولي الأمر -->
+              <div class="bg-white p-3.5 rounded-2xl border border-amber-200/80 shadow-2xs flex flex-col justify-between gap-2">
+                <div>
+                  <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 mb-1">
+                    <span class="text-amber-800 font-black">📊 تقرير ولي الأمر</span>
+                    <span class="text-orange-600 font-black">حضور 100% 👏</span>
+                  </div>
+                  <p class="text-[11px] font-medium text-slate-700 leading-snug">متابعة مستوى الطالب في مهارات لغتي الصف السادس</p>
+                </div>
+                <button type="button" onclick="openParentSubjectReport('مقرر منهج لغتي (الصف السادس الابتدائي)')" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-[11px] transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-file-waveform"></i>
+                  <span>تقرير متابعة لغتي 📊</span>
                 </button>
               </div>
             </div>
@@ -2127,6 +2241,24 @@
         <!-- Quizzes Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           
+          <!-- Quiz 0 (NEW): Saudi Lughati Grade 6 (10 Questions) -->
+          <div class="bg-white p-5 rounded-3xl border-2 border-emerald-200 hover:border-emerald-400 shadow-xs flex flex-col justify-between gap-4 transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 font-black text-[10px] border border-emerald-200">
+                  🇸🇦 منهج لغتي • سادس ابتدائي
+                </span>
+                <span id="quizzesTabLughatiBadge" class="text-[11px] font-bold text-emerald-600">10 أسئلة تفاعلية 🌟</span>
+              </div>
+              <h5 class="font-black text-sm text-slate-900 leading-snug">كويز الصف السادس الابتدائي الشامل في منهج لغتي الجميلة</h5>
+              <p class="text-xs text-slate-500">10 أسئلة اختيار من متعدد (الأفعال والحروف الناسخة، الأفعال الخمسة، المشتقات، التوكيد، والإملاء) مع التصحيح الفوري</p>
+            </div>
+            <button onclick="startSubjectQuiz('لغتي الصف السادس الابتدائي')" class="w-full py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition shadow-xs flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-play"></i>
+              <span>خوض كويز سادس لغتي (10 أسئلة) 🎯</span>
+            </button>
+          </div>
+
           <!-- Quiz 1: Nahw & Grammar -->
           <div class="bg-white p-5 rounded-3xl border-2 border-purple-100 hover:border-purple-300 shadow-xs flex flex-col justify-between gap-4 transition">
             <div class="space-y-2">
@@ -2725,6 +2857,8 @@
                 <select id="videoFormCategory" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-purple-500 text-xs font-medium">
                   <option value="📐 كورس النحو من الصفر إلى الاحتراف">📐 كورس النحو من الصفر إلى الاحتراف</option>
                   <option value="🌱 تأسيس القراءة والكتابة والإملاء">🌱 تأسيس القراءة والكتابة والإملاء</option>
+                  <option value="🇸🇦 منهج لغتي">🇸🇦 منهج لغتي (المنهج السعودي)</option>
+                  <option value="🇪🇬 منهج اللغة العربية">🇪🇬 منهج اللغة العربية</option>
                   <option value="🕌 تحفيظ القرآن الكريم وتجويده">🕌 تحفيظ القرآن الكريم وتجويده</option>
                   <option value="✍️ كورس تحسين الخط العربي">✍️ كورس تحسين الخط العربي</option>
                   <option value="📚 شرح المناهج الوزارية">📚 شرح المناهج الوزارية</option>
@@ -3204,25 +3338,28 @@
 
   <!-- ==================== INTERACTIVE QUIZ MODAL ==================== -->
   <div id="interactiveQuizModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 border border-slate-200 shadow-2xl relative animate-fadeIn text-slate-900">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 border border-slate-200 shadow-2xl relative animate-fadeIn text-slate-900">
       
       <button onclick="closeSubjectQuizModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition cursor-pointer">
         <i class="fa-solid fa-xmark text-sm"></i>
       </button>
 
       <div class="flex items-center gap-3 pb-4 border-b border-slate-100 mb-4">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white flex items-center justify-center text-xl shadow-xs">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white flex items-center justify-center text-xl shadow-xs shrink-0">
           🎯
         </div>
         <div>
-          <span class="text-[10px] text-purple-700 font-bold bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200">اختبار تفاعلي فوري</span>
-          <h3 class="text-base sm:text-lg font-black text-slate-900 mt-0.5" id="quizModalSubjectTitle">اختبار النحو والإعراب</h3>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[10px] text-purple-700 font-bold bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200">اختبار تفاعلي فوري</span>
+            <span id="quizModalMetaBadge" class="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">تصحيح تلقائي</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-black text-slate-900 mt-1" id="quizModalSubjectTitle">اختبار النحو والإعراب</h3>
         </div>
       </div>
 
       <!-- Quiz Form Container -->
       <form id="activeQuizForm" onsubmit="submitSubjectQuiz(event)" class="space-y-4 text-xs font-semibold">
-        <div id="quizQuestionsContainer" class="space-y-4 max-h-[340px] overflow-y-auto pr-1">
+        <div id="quizQuestionsContainer" class="space-y-4 max-h-[54vh] overflow-y-auto pr-1">
           <!-- Dynamically filled with interactive multiple choice questions -->
         </div>
 
@@ -3240,10 +3377,14 @@
           </p>
         </div>
 
-        <div class="pt-2 flex items-center gap-2">
+        <div class="pt-2 flex items-center gap-2 flex-wrap">
           <button type="submit" id="btnSubmitQuiz" class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-black text-xs sm:text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
             <i class="fa-solid fa-check-circle"></i>
             <span>تسليم الإجابات واعتماد النتيجة 🎯</span>
+          </button>
+          <button type="button" id="btnRetakeQuiz" onclick="retakeActiveQuiz()" class="hidden flex-1 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>إعادة الاختبار مرة أخرى 🔄</span>
           </button>
           <button type="button" onclick="closeSubjectQuizModal()" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer">
             إغلاق
@@ -4379,6 +4520,7 @@
             <option value="✍️ كورس تحسين الخط العربي">✍️ كورس تحسين الخط العربي</option>
             <option value="📐 كورس النحو من الصفر إلى الاحتراف">📐 كورس النحو من الصفر إلى الاحتراف</option>
             <option value="🌱 تأسيس القراءة والكتابة والإملاء">🌱 تأسيس القراءة والكتابة والإملاء</option>
+            <option value="🇸🇦 منهج لغتي">🇸🇦 منهج لغتي (المنهج السعودي)</option>
             <option value="🇪🇬 منهج اللغة العربية">🇪🇬 منهج اللغة العربية</option>
           </select>
         </div>
@@ -4474,6 +4616,7 @@
             <option value="✍️ كورس تحسين الخط العربي">✍️ كورس تحسين الخط العربي</option>
             <option value="📐 كورس النحو من الصفر إلى الاحتراف">📐 كورس النحو من الصفر إلى الاحتراف</option>
             <option value="🌱 تأسيس القراءة والكتابة والإملاء">🌱 تأسيس القراءة والكتابة والإملاء</option>
+            <option value="🇸🇦 منهج لغتي">🇸🇦 منهج لغتي (المنهج السعودي)</option>
             <option value="🇪🇬 منهج اللغة العربية">🇪🇬 منهج اللغة العربية</option>
             <option value="💡 مهارات وتدريبات تفاعلية">💡 مهارات وتدريبات تفاعلية</option>
           </select>
@@ -4592,7 +4735,7 @@
   </div>
 
   <!-- JavaScript with cache-busting -->
-  <script src="app.js?v=20261128_25"></script>
+  <script src="app.js?v=20261209_26"></script>
 
   <!-- Visual Toast & Event Binding Fallback -->
   <script>
